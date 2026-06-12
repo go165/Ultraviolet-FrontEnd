@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { StatusBadge } from "../../components/StatusBadge";
+import { VerificationCheck } from "../../components/VerificationCheck";
 import { apiGet } from "../../lib/api";
 import { formatAtomic } from "../../lib/money";
 import type { Invoice } from "../../lib/types";
@@ -61,6 +62,27 @@ export default function DashboardPage() {
         </form>
 
         <section className="panel">
+          <div className="verification-matrix" aria-label="Dashboard verification matrix">
+            <h2 className="section-title">Verification</h2>
+            <ul className="verification-list">
+              <VerificationCheck
+                name="Backend invoice state"
+                state={invoices.length > 0 ? "pass" : "unknown"}
+                detail="Loaded from API projections."
+              />
+              <VerificationCheck
+                name="Wallet submission"
+                state="not-applicable"
+                detail="Handled on checkout after Freighter signing."
+              />
+              <VerificationCheck
+                name="Reconciliation"
+                state={invoices.some((invoice) => invoice.state === "settled") ? "pass" : "pending"}
+                detail="Backend remains the payment source of truth."
+              />
+            </ul>
+          </div>
+
           <table className="table">
             <thead>
               <tr>

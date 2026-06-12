@@ -84,6 +84,12 @@ textarea {
   line-height: 1.2;
 }
 
+.section-title {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0;
+}
+
 .muted {
   color: var(--muted);
 }
@@ -223,6 +229,104 @@ textarea {
   border-radius: 6px;
   margin: 0;
   padding: 12px;
+}
+
+.verification-matrix {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.verification-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.verification-check {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 42px 1fr minmax(82px, auto);
+  min-height: 52px;
+  padding: 8px 10px;
+}
+
+.verification-check-marker,
+.verification-check-label {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.verification-check-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.verification-check-name {
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verification-check-detail {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.verification-check-success {
+  background: #ecfdf3;
+}
+
+.verification-check-success .verification-check-marker,
+.verification-check-success .verification-check-label {
+  background: #dcfae6;
+  color: var(--success);
+}
+
+.verification-check-danger {
+  background: #fef3f2;
+}
+
+.verification-check-danger .verification-check-marker,
+.verification-check-danger .verification-check-label {
+  background: #fee4e2;
+  color: var(--danger);
+}
+
+.verification-check-warning {
+  background: #fff7ed;
+}
+
+.verification-check-warning .verification-check-marker,
+.verification-check-warning .verification-check-label {
+  background: #ffedd5;
+  color: var(--warning);
+}
+
+.verification-check-neutral,
+.verification-check-muted {
+  background: var(--surface-2);
+}
+
+.verification-check-neutral .verification-check-marker,
+.verification-check-neutral .verification-check-label,
+.verification-check-muted .verification-check-marker,
+.verification-check-muted .verification-check-label {
+  background: #ffffff;
+  color: var(--muted);
 }
 
 .split {
