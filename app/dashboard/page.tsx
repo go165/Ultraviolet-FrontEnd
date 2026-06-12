@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { StatusBadge } from "../../components/StatusBadge";
+import { StatusAlert } from "../../components/StatusAlert";
 import { apiGet } from "../../lib/api";
 import { formatAtomic } from "../../lib/money";
 import type { Invoice } from "../../lib/types";
@@ -10,6 +11,7 @@ export default function DashboardPage() {
   const [merchantId, setMerchantId] = useState("");
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [message, setMessage] = useState("");
+  const [messageTone, setMessageTone] = useState<"critical" | "info">("info");
   const [busy, setBusy] = useState(false);
 
   async function loadInvoices(event: FormEvent<HTMLFormElement>) {
@@ -21,9 +23,11 @@ export default function DashboardPage() {
       const rows = await apiGet<Invoice[]>(`/v1/invoices?merchant_id=${encodeURIComponent(merchantId)}`);
       setInvoices(rows);
       if (rows.length === 0) {
+        setMessageTone("info");
         setMessage("No invoices returned for this merchant.");
       }
     } catch (error) {
+      setMessageTone("critical");
       setMessage(error instanceof Error ? error.message : "Could not load invoices");
     } finally {
       setBusy(false);
@@ -57,7 +61,13 @@ export default function DashboardPage() {
           <button className="button" disabled={busy} type="submit">
             {busy ? "Loading" : "Load invoices"}
           </button>
-          {message ? <p className="notice">{message}</p> : null}
+          {message ? (
+            <StatusAlert
+              tone={messageTone}
+              title={message}
+              details="The invoice list is not changed until the backend returns a fresh result."
+            />
+          ) : null}
         </form>
 
         <section className="panel">
