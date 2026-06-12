@@ -1,3 +1,4 @@
+import { CopyableValue } from "../../../components/CopyableValue";
 import { PayWithFreighter } from "../../../components/PayWithFreighter";
 import { StatusBadge } from "../../../components/StatusBadge";
 import { apiGet } from "../../../lib/api";
@@ -28,12 +29,22 @@ export default async function PayPage({ params }: { params: Promise<{ publicId: 
               <dd>{formatAtomic(invoice.gross_amount_atomic)} USDC</dd>
             </div>
             <div>
+              <dt>Checkout ID</dt>
+              <dd>
+                <CopyableValue label="checkout id" value={invoice.public_id} leading={12} trailing={8} />
+              </dd>
+            </div>
+            <div>
               <dt>Memo</dt>
-              <dd className="mono">{invoice.payment_memo}</dd>
+              <dd>
+                <CopyableValue label="memo" value={invoice.payment_memo} />
+              </dd>
             </div>
             <div>
               <dt>Treasury</dt>
-              <dd className="mono">{invoice.treasury_account}</dd>
+              <dd>
+                <CopyableValue label="treasury account" value={invoice.treasury_account} leading={12} trailing={10} />
+              </dd>
             </div>
             <div>
               <dt>Network</dt>

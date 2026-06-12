@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { CopyableValue } from "../../../../components/CopyableValue";
 import { apiPost } from "../../../../lib/api";
 import { parseAtomicInput } from "../../../../lib/money";
 import type { Invoice } from "../../../../lib/types";
@@ -119,6 +120,12 @@ export default function NewInvoicePage() {
                 <dd>{created.state}</dd>
               </div>
               <div>
+                <dt>Checkout ID</dt>
+                <dd>
+                  <CopyableValue label="checkout id" value={created.public_id} leading={12} trailing={8} />
+                </dd>
+              </div>
+              <div>
                 <dt>Public link</dt>
                 <dd>
                   <a href={`/pay/${created.public_id}`}>/pay/{created.public_id}</a>
@@ -126,11 +133,15 @@ export default function NewInvoicePage() {
               </div>
               <div>
                 <dt>Memo</dt>
-                <dd className="mono">{created.payment_memo}</dd>
+                <dd>
+                  <CopyableValue label="memo" value={created.payment_memo} />
+                </dd>
               </div>
               <div>
                 <dt>Treasury</dt>
-                <dd className="mono">{created.treasury_account}</dd>
+                <dd>
+                  <CopyableValue label="treasury account" value={created.treasury_account} leading={12} trailing={10} />
+                </dd>
               </div>
             </dl>
           ) : (
