@@ -84,6 +84,7 @@ http://127.0.0.1:3000
 ## Verification
 
 ```bash
+npm test
 npm run typecheck
 npm run build
 ```
