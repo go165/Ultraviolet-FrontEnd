@@ -194,27 +194,40 @@ textarea {
 .status {
   border-radius: 999px;
   display: inline-flex;
+  max-width: 160px;
+  min-height: 24px;
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
+  overflow: hidden;
   padding: 6px 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.status-pending {
+.status-warning {
   background: #fff7ed;
   color: var(--warning);
 }
 
-.status-paid,
-.status-settled {
+.status-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-success {
   background: #ecfdf3;
   color: var(--success);
 }
 
-.status-expired,
-.status-failed {
+.status-danger {
   background: #fef3f2;
   color: var(--danger);
+}
+
+.status-neutral {
+  background: var(--surface-2);
+  color: var(--muted);
 }
 
 .notice {
