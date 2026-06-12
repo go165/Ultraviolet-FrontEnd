@@ -1,9 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { AmountDisplay } from "../../components/AmountDisplay";
 import { StatusBadge } from "../../components/StatusBadge";
 import { apiGet } from "../../lib/api";
-import { formatAtomic } from "../../lib/money";
 import type { Invoice } from "../../lib/types";
 
 export default function DashboardPage() {
@@ -80,7 +80,13 @@ export default function DashboardPage() {
                   <td>
                     <StatusBadge state={invoice.state} />
                   </td>
-                  <td>{formatAtomic(invoice.gross_amount_atomic)} USDC</td>
+                  <td>
+                    <AmountDisplay
+                      atomicValue={invoice.gross_amount_atomic}
+                      assetCode={invoice.asset_code}
+                      assetIssuer={invoice.asset_issuer}
+                    />
+                  </td>
                   <td>
                     <a className="button secondary" href={`/pay/${invoice.public_id}`}>
                       Open

@@ -225,6 +225,39 @@ textarea {
   padding: 12px;
 }
 
+.amount-display {
+  display: inline-grid;
+  gap: 3px;
+  justify-items: end;
+}
+
+.amount-display-primary {
+  align-items: baseline;
+  display: inline-flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.amount-display-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.amount-display-asset {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.amount-display-canonical,
+.amount-display-issuer {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
 .split {
   display: grid;
   gap: 20px;

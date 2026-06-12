@@ -1,7 +1,7 @@
+import { AmountDisplay } from "../../../components/AmountDisplay";
 import { PayWithFreighter } from "../../../components/PayWithFreighter";
 import { StatusBadge } from "../../../components/StatusBadge";
 import { apiGet } from "../../../lib/api";
-import { formatAtomic } from "../../../lib/money";
 import type { Invoice } from "../../../lib/types";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +25,14 @@ export default async function PayPage({ params }: { params: Promise<{ publicId: 
           <dl className="kv">
             <div>
               <dt>Amount</dt>
-              <dd>{formatAtomic(invoice.gross_amount_atomic)} USDC</dd>
+              <dd>
+                <AmountDisplay
+                  atomicValue={invoice.gross_amount_atomic}
+                  assetCode={invoice.asset_code}
+                  assetIssuer={invoice.asset_issuer}
+                  showIssuer
+                />
+              </dd>
             </div>
             <div>
               <dt>Memo</dt>

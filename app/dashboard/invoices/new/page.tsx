@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { AmountDisplay } from "../../../../components/AmountDisplay";
 import { apiPost } from "../../../../lib/api";
 import { parseAtomicInput } from "../../../../lib/money";
 import type { Invoice } from "../../../../lib/types";
@@ -122,6 +123,17 @@ export default function NewInvoicePage() {
                 <dt>Public link</dt>
                 <dd>
                   <a href={`/pay/${created.public_id}`}>/pay/{created.public_id}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Gross</dt>
+                <dd>
+                  <AmountDisplay
+                    atomicValue={created.gross_amount_atomic}
+                    assetCode={created.asset_code}
+                    assetIssuer={created.asset_issuer}
+                    showIssuer
+                  />
                 </dd>
               </div>
               <div>
